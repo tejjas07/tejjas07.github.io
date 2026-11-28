@@ -2,6 +2,7 @@
 When no need to use the instance attribute or class attribute i.e. self.x or self.y or a value inside self (from the object),
 the method only checks the supplied value. It doesn't need anything from the object.
 
+using _validate_input inside of the class
 ```python
 class Vec3:
     def __init__(self,x:float = 0.0):
