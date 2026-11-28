@@ -1,4 +1,2 @@
-# Welcome to my Wifi
+# Welcome to my Wiki
 Everything I learn goes here.
-
-# minju is pabo
