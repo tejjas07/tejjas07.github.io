@@ -4,6 +4,8 @@ theme:
   name: material
   palette:
     scheme: slate
+    primary: black
+    accent: cyan
   features:
     - navigation.tabs
     - navigation.indexes
