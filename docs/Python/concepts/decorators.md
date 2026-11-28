@@ -1,4 +1,7 @@
-## Setter
+A decorator is a line starting with @ placed above a function or class that changes how it behaves.
+
+
+## Setter(@attribute.setter)
 ```python
 @x.setter
 def x(self,value):
