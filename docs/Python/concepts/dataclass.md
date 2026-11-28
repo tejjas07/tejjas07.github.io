@@ -1,1 +1,60 @@
 
+## Parameteres
+A setting on a function or decorator i.e. default_factory,......
+
+### default_factory
+
+(default_factory needs a function not an object)
+
+class Particle: 
+velocity: Vec3 = field(default_factory = Vec3(0.0,0.0,0.0)) #default_factory needs a function that makes a new object each time, here Vec3(0.0,0.0,0.0) is already an object.
+** user can provide the value and user can omit(leave something out) the value.
+
+### Concepts
+(self.mass doesn't exist in the class body)
+
+class Particle: 
+mass: float = 1.0
+inv_mass: float = 1/self.mass #here self.mass doesn't exist in class body, only exist in methods i.e. __init__
+
+code: 
+it's like __init__(self,mass, inv_mass = 1/self.mass) #here self.mass doesn't exist
+
+### @dataclass (__post_init__{instance method}) {only associated with dataclass}
+__post_init__ is for the extra work for example like 
+```python
+@dataclass
+class Particle: 
+    mass: float = 1.0
+    velocity: Vec3 = field(default_factory = Vec3)
+    position: Vec3 = field(default_factory = Vec3)
+
+    def __post_init__(self): #self allows the method to access and modify the attributes belonging to the particular object being created.
+        self.momentum = self.mass * self.velocity
+
+```
+
+### @dataclass(field(init = False))
+
+@dataclass
+class Particle: #1st way without: declaring it
+    position: Vec3 = field(default_factory = Vec3)
+
+    def __post_init__(self):
+        self.prev_position: Vec3 = self.position.copy()
+    
+this will work but now prev_position is not the official field of the particle class.
+the self object will have two attributes position and prev_position but when you ask the official attributes in the Particle class prev_position not be included. 
+
+
+class Particle: #2nd way with field(init=False)
+    position: Vec3 = field(default_factory = Vec3)
+    prev_position: Vec3 = field(init = False)
+
+    def __post_init__(self):
+        self.prev_position: Vec3 = self.position.copy()
+
+now the self obejct has 2 official attribute of particle class, position and prev_position. 
+
+*** if the attribute is important part of the class then declare the attribute using field(init=False).
+
