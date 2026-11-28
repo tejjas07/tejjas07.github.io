@@ -13,7 +13,7 @@ class Vec3:
         
         return value
 ```
-or 
+or (using static method)
 ```python
 class Vec3:
     def __init__(self,x:float = 0.0):
