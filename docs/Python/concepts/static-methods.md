@@ -1,5 +1,5 @@
 
-When no need to use the instance attribute or class attribute i.e. self.x or self.y or a value inside self (from the object),
+When no need to use the instance attribute or class attribute i.e. `self.x` or `self.y` or a value inside self (from the object),
 the method only checks the supplied value. It doesn't need anything from the object.
 
 !!! tip
