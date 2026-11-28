@@ -5,6 +5,7 @@ the method only checks the supplied value. It doesn't need anything from the obj
 !!! tip
     if a method never used `self`, make it a `@staticmethod`.
 
+## Validate Input
 <u>using `_validate_input` inside of the class</u>
 ```python
 class Vec3:
