@@ -15,13 +15,19 @@ velocity: Vec3 = field(default_factory = Vec3(0.0,0.0,0.0)) #default_factory nee
 
 class Particle: 
 mass: float = 1.0
-inv_mass: float = 1/self.mass #here self.mass doesn't exist in class body, only exist in methods i.e. __init__
+inv_mass: float = 1/self.mass #here self.mass doesn't exist in class body, only exist in methods i.e. `__init__`
 
 code: 
 it's like __init__(self,mass, inv_mass = 1/self.mass) #here self.mass doesn't exist
 
-### @dataclass (__post_init__{instance method}) {only associated with dataclass}
-__post_init__ is for the extra work for example like 
+
+## Methods
+
+### `__post_init__`
+
+(`__post_init__`{instance method}) {only associated with @dataclass}
+`__post_init__` is for the extra work for example like 
+
 ```python
 @dataclass
 class Particle: 
@@ -34,7 +40,12 @@ class Particle:
 
 ```
 
-### @dataclass(field(init = False))
+
+## Functions
+
+### field()
+
+(field(init = False))
 
 @dataclass
 class Particle: #1st way without: declaring it
