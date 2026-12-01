@@ -75,6 +75,12 @@ class Particle:
 if you give __init__(pos: Vec3 = Vec3) then it would create an object when the class is defined,
 and then every instance of this class would point at the same Vec3() object in the memory.
 
+or 
+
+> @dataclass
+    pos: Vec3 = Vec3() # this will create an object when the class is defined.
+if multiple object share the same default, they would share the same object.
+
 (default_factory needs a function not an object)
 ```python
 class Particle: 
@@ -83,5 +89,12 @@ velocity: Vec3 = field(default_factory = Vec3~~(0.0,0.0,0.0)~~) #default_factory
 
 `Vec3(0.0,0.0,0.0)` is already an object.** so this would not work!!!!!!!
 ** user can provide the value and user can omit(leave something out) the value.
+
+> same concept in `__init__`
+```python
+def __init__(self,pos:Vec3 = None) #ternary operator, giving it Vec3() if pos is none
+    position = pos if pos is not None else Vec3()
+
+```
 
 
