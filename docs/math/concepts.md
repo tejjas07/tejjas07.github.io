@@ -41,7 +41,7 @@ def compute_force(self, x_n, v_n, mass): # self if it's a particle
   return f_gravity + f_spring + f_drag
 
 ```
-     
+** why dX? because spring doesn't care where it is in this world, it cares how much it is stretched that's why we used change in position but only velocity in the f_drag.    
 
 
 
