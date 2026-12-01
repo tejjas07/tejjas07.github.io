@@ -53,11 +53,25 @@ Vn+1 = Vn + Vn * dt # here Vn is the current velocity
 > Update velocity is used for the initial velocity for the next frame, next frame position will use this velocity for position.
 
 #### Update Position
-Xn+ 1 = Xn + F(Xn,Vn) * (1/m) #here the force is distance based Xn and it's in the air so drag force will also apply.
+Xn+ 1 = Xn + dt * F(Xn,Vn)*(1/m) #here the force is distance based Xn and it's in the air so drag force will also apply.
 
 
 ### Implicit Euler Integration
-Backward Euler
+Backward Euler 
+
+#### Update Velocity
+Vn+1 = Vn + F(Vn,Xn) * dt (if g is force that is working then, implicit eular will be as same as semi-implict eular 100% identical)
+
+#### Update Position
+Xn+1 = Xn + dt * Vn+1 #here Vn+1 is the updated velocity
+
+> now what if the particle has more forces?
+  if the particle has spring force
+  Pfinial = Pinital + (F(x_n+1) *1/m) * dt #but here we don't know the force after n+1(which is the after frame number, just representing n+1)
+
+
+### Semi-Implicit Eular Integration
+
 
 
 
