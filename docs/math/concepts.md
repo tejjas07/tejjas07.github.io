@@ -22,7 +22,26 @@ velocity = (position - prev_position)/dt
 
 > Forces:
   1. Constant Force: Gravity = mg. it pulls downwards with the exact same force regardless of where the particle is or how fast it is moving.
-  2. Position-Dependent Forces F(Xn) # Xn is the current position
+  
+  2. Position-Dependent Forces - F(Xn) # Xn is the current position # (-) Restoring Force, it tells the force to always be opposite.
+     Spring and Cloth
+     Hooke's Law F = -k . dx (depends on where the particle relative to it's rest position, The further away Xn stretches, the harder the spring pulls back)
+     -k (k is a positive number that measures how stiff the spring or material is)
+
+  3. Velocity-Dependent Forces -F(Vn) #Vn is the current Velocity.
+     Air resistance and Spring Damping
+     Fdrag = -c .Vn. A stationary particle (Vn = 0) feels zero air resistance; a fast moving particle feels a strong resistance opposite to it's velocity.
+
+```python
+def compute_force(self, x_n, v_n, mass): # self if it's a particle
+  f_gravity = Vec3(0,-9.8,0)
+  f_spring = -stiffness * (x_n - pos) #x_n is the current position, pos is the initial position
+  f_drag = -damping * (v_n)
+
+  return f_gravity + f_spring + f_drag
+
+```
+     
 
 
 
