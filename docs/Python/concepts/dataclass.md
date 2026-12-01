@@ -1,15 +1,3 @@
-
-## Parameteres
-A setting on a function or decorator i.e. default_factory,......
-
-### default_factory
-
-(default_factory needs a function not an object)
-
-class Particle: 
-velocity: Vec3 = field(default_factory = Vec3(0.0,0.0,0.0)) #default_factory needs a function that makes a new object each time, here Vec3(0.0,0.0,0.0) is already an object.
-** user can provide the value and user can omit(leave something out) the value.
-
 ### Concepts
 (self.mass doesn't exist in the class body)
 
@@ -45,7 +33,13 @@ class Particle:
 
 ### field()
 
-(field(init = False))
+
+#### field parameters(default_factory, init, etc.)
+A setting on a function or decorator i.e. default_factory,init....etc.
+
+##### 1: field parameter(init)
+
+field(init = False)
 
 @dataclass
 class Particle: #1st way without: declaring it
@@ -68,4 +62,26 @@ class Particle: #2nd way with field(init=False)
 now the self obejct has 2 official attribute of particle class, position and prev_position. 
 
 *** if the attribute is important part of the class then declare the attribute using field(init=False).
+
+##### 2: field parameter (factory_default)
+
+```python
+class Particle:
+    position: Vec3 = field(default_factory = Vec3)
+```
+
+
+> if Vec3 is not present, then give it a default Vec3(), this would be a separate object. 
+if you give __init__(pos: Vec3 = Vec3) then it would create an object when the class is defined,
+and then every instance of this class would point at the same Vec3() object in the memory.
+
+(default_factory needs a function not an object)
+```python
+class Particle: 
+velocity: Vec3 = field(default_factory = Vec3~~(0.0,0.0,0.0)~~) #default_factory needs a function that makes a new object each time, here
+```
+
+`Vec3(0.0,0.0,0.0)` is already an object.** so this would not work!!!!!!!
+** user can provide the value and user can omit(leave something out) the value.
+
 
