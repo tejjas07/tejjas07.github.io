@@ -14,7 +14,11 @@ velocity = (position - prev_position)/dt
 
 > The question they are answering: Given where a particle is right now(t), where will it be a split second later (t + dt?).
 
-> They break the moment into two pieces 1. Update the velocity 2. Update the position. 
+> They break the moment into two pieces 1. Update the velocity 2. Update the position.
+
+> The change of rate of distance is velocity. dx/dt = v
+
+> The rate of change of velocity is acceleration. dv/dt = a
 
 ### insider
 
@@ -55,6 +59,12 @@ Vn+1 = Vn + Vn * dt # here Vn is the current velocity
 #### Update Position
 Xn+ 1 = Xn + dt * F(Xn,Vn)*(1/m) #here the force is distance based Xn and it's in the air so drag force will also apply.
 
+```python
+x_new = x_old + v_old * dt      #(move using the old velocity)
+v_new = v_old + a * dt          #(accelerate using the force at the start)
+```
+
+<img width="960" height="350" alt="Screenshot 2026-12-01 at 8 40 04 PM" src="https://github.com/user-attachments/assets/a815f1fe-627a-4914-bd1c-f21c4ab38700" />
 
 ### Implicit Euler Integration
 Backward Euler 
@@ -72,9 +82,6 @@ Xn+1 = Xn + dt * Vn+1 #here Vn+1 is the updated velocity
 
 ### Semi-Implicit Eular Integration
 
-<img width="767" height="422" alt="Screenshot 2026-12-01 at 6 09 24 PM" src="https://github.com/user-attachments/assets/127d72d6-46f8-48f2-93e5-d89cdc95ac90" />
-
-we have replaced the Final Position (Xn) with initial position.
 
 
 
