@@ -1,4 +1,4 @@
-### Concepts
+## Concepts
 (self.mass doesn't exist in the class body)
 
 class Particle: 
