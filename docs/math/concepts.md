@@ -69,6 +69,9 @@ v_new = v_old + a * dt          #(accelerate using the force at the start)
 ### Implicit Euler Integration
 Backward Euler 
 
+<img width="933" height="462" alt="Screenshot 2026-12-01 at 8 54 14 PM" src="https://github.com/user-attachments/assets/b58e0243-6e49-463d-81a8-fc006a0cf8f5" />
+
+
 #### Update Velocity
 Vn+1 = Vn + F(Vn,Xn) * dt (if g is force that is working then, implicit eular will be as same as semi-implict eular 100% identical)
 
@@ -82,7 +85,9 @@ Xn+1 = Xn + dt * Vn+1 #here Vn+1 is the updated velocity
 
 ### Semi-Implicit Eular Integration 
 Update Velocity first and then move with that velocity. 
+
 Step 1: calculate the velocity based on the position.
+
 step 2: update the position based on the new velocity (figuring out where it will be if it's moving with this velocity(change in distance/dt))
 
 > so we are predicting the new position based on the velocity we calculated before.
