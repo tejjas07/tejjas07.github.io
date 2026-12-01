@@ -72,6 +72,9 @@ Xn+1 = Xn + dt * Vn+1 #here Vn+1 is the updated velocity
 
 ### Semi-Implicit Eular Integration
 
+<img width="767" height="422" alt="Screenshot 2026-12-01 at 6 09 24 PM" src="https://github.com/user-attachments/assets/127d72d6-46f8-48f2-93e5-d89cdc95ac90" />
+
+
 
 
 
