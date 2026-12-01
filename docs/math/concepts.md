@@ -21,8 +21,8 @@ velocity = (position - prev_position)/dt
 > dt: dt is the time frame between each frame, we calculate data based on frame and between frame nothing exist. <u>it's like we are taking pictures at 1st frame and then at 2nd, nothing exist between these two snapshots </u>
 
 > Forces:
-1. Constant Force: Gravity = mg. it pulls downwards with the exact same force regardless of where the particle is or how fast it is moving.
-2. Position-Dependent Forces F(Xn) # Xn is the current position
+  1. Constant Force: Gravity = mg. it pulls downwards with the exact same force regardless of where the particle is or how fast it is moving.
+  2. Position-Dependent Forces F(Xn) # Xn is the current position
 
 
 
