@@ -80,7 +80,15 @@ Xn+1 = Xn + dt * Vn+1 #here Vn+1 is the updated velocity
   Pfinial = Pinital + (F(x_n+1) *1/m) * dt #but here we don't know the force after n+1(which is the after frame number, just representing n+1)
 
 
-### Semi-Implicit Eular Integration
+### Semi-Implicit Eular Integration 
+Update Velocity first and then move with that velocity. 
+Step 1: calculate the velocity based on the position.
+step 2: update the position based on the new velocity (figuring out where it will be if it's moving with this velocity(change in distance/dt))
+
+> so we are predicting the new position based on the velocity we calculated before.
+
+<img width="949" height="309" alt="Screenshot 2026-12-01 at 8 47 17 PM" src="https://github.com/user-attachments/assets/c72b30e9-7f57-48b9-b292-755e3d320c36" />
+
 
 
 
