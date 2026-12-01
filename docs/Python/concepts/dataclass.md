@@ -84,7 +84,7 @@ if multiple object share the same default, they would share the same object.
 (default_factory needs a function not an object)
 ```python
 class Particle: 
-velocity: Vec3 = field(default_factory = Vec3~~(0.0,0.0,0.0)~~) #default_factory needs a function that makes a new object each time, here
+velocity: Vec3 = field(default_factory = Vec3<s>(0.0,0.0,0.0)</s>) #default_factory needs a function that makes a new object each time, here
 ```
 
 `Vec3(0.0,0.0,0.0)` is already an object.** so this would not work!!!!!!!
