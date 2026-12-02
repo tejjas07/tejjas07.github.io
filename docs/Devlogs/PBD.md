@@ -1,4 +1,68 @@
+## logs
+
+### 2 Dec 2026
+
+wrote the particle class for self.position and self.velocity with the semi implict eular equation
+
+and then created the 2 particle simulation under gravity with target length 1.0.
+
+```python
+from xpbd_solver.Vec3 import Vec3
+from xpbd_solver.particle import Particle
+
+
+def solve_distance(target: float, p1: Particle, p2: Particle):
+
+    vector = p1.position - p2.position
+    length = vector.length()
+    norm_vector = vector/length
+
+    if length <= 1e-8:
+        return
+
+    error =  length - target
+
+    total_mass = p1.inv_mass + p2.inv_mass
+
+    #change the position
+    p1.position = p1.position - norm_vector * (error * (p1.inv_mass/total_mass))
+    p2.position = p2.position + norm_vector * (error * (p2.inv_mass/total_mass))
+
+
+
+p1 = Particle(mass = 1.0, is_pinned = True)
+p2 = Particle(position = Vec3(1.0,0.0,0.0), mass = 2.0, is_pinned = False)
+
+dt = 1.0/60.0
+target = 1.0
+gravity = Vec3(0.0,-9.8,0.0)
+
+for frame in range(60):
+    p1.predict_position(dt,gravity)
+    p2.predict_position(dt,gravity)
+
+#fix distance
+    solve_distance(target,p1,p2)
+
+    p1.update_velocity(dt)
+    p2.update_velocity(dt)
+
+
+    print(p2.position)
+```
+
+
 ## PBD
+step 1: 
+
+
+
+
+
+
+
+
+
 
 ### Concepts
 
