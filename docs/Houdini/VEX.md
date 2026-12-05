@@ -33,7 +33,7 @@ third: i++, add 1 each round, (python range, which steps by 1 by default)
 
 examples: PYTHON | VEX 
 
-> range(50) | for(int i = 0; i < 50; i++){code;}
-> range(2,8) | for(int i = 2; i < 8; i++){code;}
-> range(0,10,2) | for(int i = 0; i <10; i+= 2){code;}
-> range(5,0,-1) | for(int i = 5; i > 0; i--){code;}
+1. range(50) | for(int i = 0; i < 50; i++){code;}
+2. range(2,8) | for(int i = 2; i < 8; i++){code;}
+3. range(0,10,2) | for(int i = 0; i <10; i+= 2){code;}
+4. range(5,0,-1) | for(int i = 5; i > 0; i--){code;}
