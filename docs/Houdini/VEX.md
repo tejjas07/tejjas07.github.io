@@ -13,3 +13,26 @@ for(int i = 0; i <= numbers; i++)
 
 i@result = count; 
 ```
+### compare to python
+```python
+for i in range(50):
+  print(i)
+
+```
+&
+
+```vex
+for (int = 0; i < 50; i++)
+{
+// code
+}
+```
+first: int i = 0, starts at 0, (python build into range, range gives you value from 0 to ..... and it starts by 0 by default)
+second: i < 50, stop before 50, (python range(50) goes from 0 to 49)
+third: i++, add 1 each round, (python range, which steps by 1 by default)
+
+examples: PYTHON | VEX 
+range(50) | for(int i = 0; i < 50; i++){code;}
+range(2,8) | for(int i = 2; i < 8; i++){code;}
+range(0,10,2) | for(int i = 0; i <10; i+= 2){code;}
+range(5,0,-1) | for(int i = 5; i > 0; i--){code;}
