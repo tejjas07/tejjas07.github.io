@@ -32,7 +32,8 @@ second: i < 50, stop before 50, (python range(50) goes from 0 to 49)
 third: i++, add 1 each round, (python range, which steps by 1 by default)
 
 examples: PYTHON | VEX 
-range(50) | for(int i = 0; i < 50; i++){code;}
-range(2,8) | for(int i = 2; i < 8; i++){code;}
-range(0,10,2) | for(int i = 0; i <10; i+= 2){code;}
-range(5,0,-1) | for(int i = 5; i > 0; i--){code;}
+
+> range(50) | for(int i = 0; i < 50; i++){code;}
+> range(2,8) | for(int i = 2; i < 8; i++){code;}
+> range(0,10,2) | for(int i = 0; i <10; i+= 2){code;}
+> range(5,0,-1) | for(int i = 5; i > 0; i--){code;}
