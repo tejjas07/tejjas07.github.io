@@ -15,6 +15,10 @@ or
 vector pos = set(0,1,0);
 int pt = addpoint(0,@P + pos)
 ```
+<img width="294" height="289" alt="Screenshot 2026-12-05 220401" src="https://github.com/user-attachments/assets/f2598faf-a69f-4854-9f9a-2e837f6545e9" />
+<img width="574" height="188" alt="Screenshot 2026-12-05 220449" src="https://github.com/user-attachments/assets/eebea4c0-aad7-410f-8553-17a163181915" />
+<img width="608" height="444" alt="Screenshot 2026-12-05 220452" src="https://github.com/user-attachments/assets/8c7ed2bb-bbf8-4ddd-ac42-dd488f31fe8c" />
+
 
 vs python
 
