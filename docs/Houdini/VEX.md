@@ -31,14 +31,27 @@ for i in range(5):
   pt = geo.createPoint()
   pt.setPosition(0,i * 0.2,0)
 ```
+### set()
+set takes numbers and builds a value from them. With three numbers, it builds a vector(x,y,z)
 
+it's explicit, it takes three numbers and returns a vector. 
+```vex
+vector v = set(0,1,0);
+vector v2 = {0,1,0}; #this is 3 number array but it's a vector, because we have defined vector.
+```
 
+## array types
+int pts[]; #empty list of integers
+float pts[]; #empty list of floats
+vector positions[]; #empty list of vectors
 
-
-
-
-
-
+```vex
+int pts[] = {5,7,9}; #here this is an int array, separate 3 values, they are not x, y, z
+append(pts,11); #add one: now 5,7,9,11
+int first = pts[0]; 
+float a[] = {0,1,0}; #list of 3 separate floats
+vector v = {0,1,0}; #a vector, one value with 3 parts (x,y,z), because we have defined it's a vector v
+```
 
 
 
