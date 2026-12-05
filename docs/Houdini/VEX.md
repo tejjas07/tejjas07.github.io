@@ -1,4 +1,62 @@
-## for each loop
+## Functions (name followed by bracket not space)
+example: chf(), chi(), addpoint() 
+
+### addpoint() 
+`addpoint(0,pos)` 
+0 is the input geo.
+```vex
+#vex
+vector pos = set(0,1,0);
+int pt = addpoint(0,pos); #pos = set(0,0,0);
+ ```
+or 
+```vex
+#vex
+vector pos = set(0,1,0);
+int pt = addpoint(0,@P + pos)
+```
+
+vs python
+
+```python
+#python
+node = hou.pwd()
+geo = node.geometry()
+
+for i in range(5):
+  pt = geo.createPoint()
+  pt.setPosition(0,i * 0.2,0)
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Statements
+like if, for
+
+
+### foreach
+`foreach` closest vex statement as python for <u>x in list.</u> 
+
+
+
+### for statement (for ())
 
 first: start, where does the counter begin? once, before anything else
 second: condition, should i another round? before every round
@@ -13,7 +71,7 @@ for(int i = 0; i <= numbers; i++)
 
 i@result = count; 
 ```
-### compare to python
+#### compare to python
 ```python
 for i in range(50):
   print(i)
