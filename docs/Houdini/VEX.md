@@ -108,8 +108,42 @@ second: i < 50, stop before 50, (python range(50) goes from 0 to 49)
 third: i++, add 1 each round, (python range, which steps by 1 by default)
 
 examples: PYTHON | VEX 
-
 1. range(50) | for(int i = 0; i < 50; i++){code;}
 2. range(2,8) | for(int i = 2; i < 8; i++){code;}
 3. range(0,10,2) | for(int i = 0; i <10; i+= 2){code;}
 4. range(5,0,-1) | for(int i = 5; i > 0; i--){code;}
+
+
+staircase example: 
+
+<img width="914" height="481" alt="image" src="https://github.com/user-attachments/assets/2526ddc6-b31c-4c5e-a819-0e3e076cec90" />
+Create 4 points through for statement
+
+<img width="894" height="470" alt="image" src="https://github.com/user-attachments/assets/6e917ce1-8d4a-48cb-a9be-62da5e44dbb9" />
+only when i<@ptnum; then the loop will work, it's like only if the condition is true
+
+```vex
+float z = chf("z_value"); 
+float y = chf("y_value");
+
+for (int i = 1; i<@ptnum; i+=2)
+{
+@P += set(0,y,z);
+}
+
+```
+
+<img width="1039" height="512" alt="image" src="https://github.com/user-attachments/assets/4d3336b1-9f93-4f9c-81eb-def401b3d3b5" />
+
+and you can add another condition for example
+```vex
+int pointNum = chi("pointNum");
+float yMultip = chf("yMultip");
+
+for (int i = 0; i==@custom; i ++)
+{
+addpoint(0,set(0,i*yMultip,0));
+}
+```
+> here it will work only if i == f@custom and you can give custom like anything. 
+
