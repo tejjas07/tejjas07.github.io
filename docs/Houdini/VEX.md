@@ -141,7 +141,10 @@ if (i == 0) {@P += set(0,0,1);}
 if (i == 2) {@P += set(0,0,5);}
 }
 ```
-1. now this will run on each points, so only on points if i value matches with the number, it will move. 
+1. now this will run on each points, so only on points if i value matches with the number, it will move.
+
+<img width="918" height="321" alt="Screenshot 2026-12-06 at 2 43 45 PM" src="https://github.com/user-attachments/assets/1b0312f6-bdbd-462c-bed5-e2f6394483f0" />
+
 
 
 <img width="1039" height="512" alt="image" src="https://github.com/user-attachments/assets/4d3336b1-9f93-4f9c-81eb-def401b3d3b5" />
