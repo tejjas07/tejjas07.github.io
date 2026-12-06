@@ -132,6 +132,17 @@ for (int i = 1; i<@ptnum; i+=2)
 }
 
 ```
+or Custom values:
+```vex
+#vex, run on Points
+for (int i = 0; i<@ptnum; i++)
+{
+if (i == 0) {@P += set(0,0,1);}
+if (i == 2) {@P += set(0,0,5);}
+}
+```
+1. now this will run on each points, so only on points if i value matches with the number, it will move. 
+
 
 <img width="1039" height="512" alt="image" src="https://github.com/user-attachments/assets/4d3336b1-9f93-4f9c-81eb-def401b3d3b5" />
 
@@ -146,4 +157,6 @@ addpoint(0,set(0,i*yMultip,0));
 }
 ```
 > here it will work only if i == f@custom and you can give custom like anything. 
+
+
 
