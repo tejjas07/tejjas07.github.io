@@ -36,7 +36,7 @@ context = canvas.get_wgpu_context()
 > asks the window for it's context, which is the part of the window the GPU is allowed to draw onto. the context is the connection between the window you see and the WebGPU.
 
 ```python
-render_texture_format = context.get_preffered_format(device.adapter)
+render_texture_format = context.get_prefered_format(device.adapter)
 print(render_texture_format)
 ```
 render_texutre_format will give you `bgra8unorm-srgb`
