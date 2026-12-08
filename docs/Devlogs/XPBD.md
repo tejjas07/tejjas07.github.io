@@ -78,3 +78,33 @@ C = -⍺ * force (force = λ/h²)
 C = -⍺ * λ/h²
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+## SOLVE
+one solve is one pass of applying the constraint correction.
+
+```python
+dt = 1
+substeps = 100
+sub_dt = dt/substeps
+
+for r in range(60): #60 frames together they make one second
+  for _ in range(substeps): #100 substeps inside each frame
+    p1.predict_position(sub_dt,gravity)
+    the_wire(radius,center,bead = p1)
+    p1.update_velocity(sub_dt)
+```
+
+for _ in range(substeps):  #100 subsetps inside each frame
+the_wire(radius,center,bead = p1) #this is one solve
+
