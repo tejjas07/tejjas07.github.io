@@ -49,15 +49,15 @@ def compute_force(self, x_n, v_n, mass): # self if it's a particle
 
 
 
-### Explicit Eular Integration
+### Explicit Euler Integration
 Forward Euler (look after but do nothing)
 
 #### Update Velocity
-Vn+1 = Vn + Vn * dt # here Vn is the current velocity 
+v_new = v_old + a * dt # here Vn is the current velocity 
 > Update velocity is used for the initial velocity for the next frame, next frame position will use this velocity for position.
 
 #### Update Position
-Xn+ 1 = Xn + dt * F(Xn,Vn)*(1/m) #here the force is distance based Xn and it's in the air so drag force will also apply.
+x_new = x_old + v_old * dt #here the force is distance based Xn and it's in the air so drag force will also apply.
 
 ```python
 x_new = x_old + v_old * dt      #(move using the old velocity)
