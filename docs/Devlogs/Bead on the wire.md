@@ -52,3 +52,8 @@ for r in range(60):
 1. we are using first the the_wire function which will give us vector from bead to the centre. centre position and radius.
 2. it will return the position, it will update the self.position according to the radius and put the bead on the wire at each frame.
    > we are using substeps, so for each frame which is dt = 1/frame there will be 100 calculations for each dt and each calculation will be minor calculations between frame but in the end, the calculation in the end will be given to the frame.
+   
+
+## substeps (in the devlogs also PBD)
+
+IN PBD "stay on the circle is a rule" how stiff the wire feels then depends on how many times per second you enforce it, and that's a bug. because the material should not change when you change the substeps. 
