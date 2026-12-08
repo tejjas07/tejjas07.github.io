@@ -78,3 +78,21 @@ context.configure(device = device, format = render_texture_format)
 `device = device` which GPU connection will draw here
 `format = render_texture_format` pixel format suitable for the drawing
 
+
+
+## Shader
+A shader is a small program that runs on the GPU and it decides where things go and what color they are,(instructions). GPU runs it many times at once, and each run handles one small piece of picture. 
+
+> vertex shader: <u>a corner of a triangle</u> Decide where that vertex lands on screen
+> fragment shader: <u>pixels inside the triangle</u> decide that pixel's color
+
+
+```python
+shader = device.create_shader_module(code = wgsl_shader_source)
+
+```
+wgsl is the webGPU shading language, a small language built for running on pixles at once. python can't run it that's why the shader sit's inside a text string, and python only carries it. 
+`wgsl_shader_source` 
+
+
+
