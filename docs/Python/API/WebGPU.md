@@ -10,12 +10,25 @@ from rendercanvas.auto import RenderCanvas, loop
 > `.auto` part means it picks a window system for you, so you don't have to.
 
 
+## methods 
+
+### `request_adapter_sync()` 
+
+ `request_adapter_sync()` is a method on wgpu.gpu (the entry point object). it has three parts the library, the entry point and the method.
+
+
+
+
 ### getting info from the graphic card and syncing
 
 ```python
 adapter = wgpu.gpu.request_adapter_sync() #get the info about the gpu
 device = adapter.request_device_sync() #from the gpu i found, open a working connection and call it as device
 ```
+sync: synchronous, wait for the answer before moving forward! so until the info about the GPU arrives wait here and then move. 
+
+> adapter name meaning: one particular GPU
+> device is the link between your program and the GPU, (program is the python code, when you run your code python starts the script as program, and that program opens a connection to the GPU)
 
 `wgpu.gpu` it's an object that lives inside the `wgpu` module, and the docs call it the entry point to the whole API. (ready made object but `hou.pwd()` is a function
 
@@ -39,6 +52,10 @@ context = canvas.get_wgpu_context()
 render_texture_format = context.get_prefered_format(device.adapter)
 print(render_texture_format)
 ```
+why the format is asked from the window not the GPU? and why this method on the context? 
+>> GPU can store pictures in many formats, but only some of them can be shown in a given window by your operating system. so the question is now what can this window show? and the window is the one that knows. Context is the shown part of the window, where there will be pictures so ask context what you can show? which format are you compatible with?
+
+
 render_texutre_format will give you `bgra8unorm-srgb`
 > bgra is blue,green,red,alpha
 > 8 is bits per channel so 0 to 255
@@ -54,6 +71,8 @@ we need to connect the window to the GPU so GPU is allowed to draw onto it
 ```python
 context.configure(device = device, format = render_texture_format)
 ```
+> we need device, the working connection of the program with the GPU and what is the format.
+
 `context` part of the window that GPU will see
 `.configure` is a method on that context. it means "set yourself up for drawing with these settings"
 `device = device` which GPU connection will draw here
