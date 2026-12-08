@@ -10,6 +10,9 @@ instead of `f` as a fraction and stiffness in the PBD. XPBD describes a constrai
 `⍺`: inverse of stiffness. `⍺` = 0 is rigid, and bigger is softer.
 spring stiffness `k_s` : force per unit of stretch: force = `k_s` * stretch(dx) {dx: change in distance}
 
+<img width="933" height="152" alt="Screenshot 2026-12-08 at 6 36 48 PM" src="https://github.com/user-attachments/assets/e75b7b0a-1c21-49d7-9f02-59fc7ea01bbc" />
+
+
 
 ## how it works 
 > in PBD we have the constraint that tell how much you have to stay separate.
@@ -24,6 +27,28 @@ in spring force:
 > stretch(C) = - ⍺ * Force
 
 `C = -⍺ * force` {C: Stretch}
+
+### stretch 
+if ⍺ is high, is the force is low? `C = -⍺ * force` `force = -C/⍺`
+
+CASE 1: hole the stretch fixed, stretch two springs with C = 0.1:
+
+<img width="951" height="191" alt="Screenshot 2026-12-08 at 6 39 42 PM" src="https://github.com/user-attachments/assets/0a94d0ba-7b95-4c78-ac89-10b573b16027" />
+
+> if ⍺ is high that means K_s is low then force will be low. 
+> A soft spring pulls weakly for the same stretch, so a higher ⍺ means a lower force.
+
+CASE 2: hold the force fixed. gravity (we have two spring hanging from pinned particles, the hanging particles have mass = 1.0)
+
+<img width="920" height="189" alt="Screenshot 2026-12-08 at 6 46 00 PM" src="https://github.com/user-attachments/assets/28e936bc-4685-4b6f-9a4c-32d88cb7589d" />
+
+> The force is the same the higher ⍺ gives more stretch because then K_s will be low, soft spring. Stretch will be more.
+
+
+<img width="738" height="455" alt="Screenshot 2026-12-08 at 6 49 02 PM" src="https://github.com/user-attachments/assets/13ac20b5-2ce3-462e-a667-0b303a8ba444" />
+
+
+
 
 step 02: 
 `λ` 
@@ -44,6 +69,8 @@ XPBD wants every position update to look the same: move each particle with `w * 
 P_new = w * λ (f moves the particle on each substep)
 
 > λ = f * h², f = λ/h²
+
+dλ (if λ changes)
 
 
 step 03:
