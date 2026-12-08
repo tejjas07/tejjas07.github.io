@@ -14,5 +14,40 @@ spring stiffness `k_s` : force per unit of stretch: force = `k_s` * stretch(dx) 
 ## how it works 
 > in PBD we have the constraint that tell how much you have to stay separate.
 
-
+step 01: 
 in XPBD each constraint will get a number `C`
+
+in spring force:
+
+> Force = -k_s * stretch
+> Force/-k_s = stretch
+> stretch(C) = - ⍺ * Force
+
+`C = -⍺ * force` {C: Stretch}
+
+step 02: 
+`λ` 
+substeps = 100
+h = dt/sudsteps
+
+acceleration = w * f (w  = 1/mass)
+V_new += a * h {semi implicit euler}
+P_new += V_new * h {semi implicit euler}
+
+
+
+> in one substep the force move the particle by P_new = w * f * h²
+
+XPBD wants every position update to look the same: move each particle with `w * (something) * direction` something: f * h² = λ
+
+λ = f * h²
+P_new = w * λ (f moves the particle on each substep)
+
+> λ = f * h², f = λ/h²
+
+
+step 03:
+C = -⍺ * force (force = λ/h²)
+C = -⍺ * λ/h²
+
+
