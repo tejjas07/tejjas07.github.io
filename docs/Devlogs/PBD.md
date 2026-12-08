@@ -158,5 +158,5 @@ RIGID PBD: move the bead back by the full 0.2, it's exactly on the wire.
 
 SOFT PBD: add a knob k between 0 to 1. and move the bead back by (k * 0.2) with k = 0.5 it moves by 0.1. The bead stays 0.1 outside, so the wire feels stretchy. 
 
-`k` is the fraction.
-same `k` will give a different stiffness whenever your step count changes. 
+`f` is the fraction.
+same `f` will give a different stiffness whenever your step count changes. 
