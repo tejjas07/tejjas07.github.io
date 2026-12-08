@@ -117,3 +117,34 @@ class Particle:
 > why we use self.prev_position in predict_position()?
   because, `__post_init__` only runs one time when the particle is being created so at the frame 01, `prev_position` will be `Vec3`, but after frame 02, if we don't update the `prev_position` then it will say the same as the position it had when the particle was created.
   So when we say `predict_position`, then first we are storing that position into the `prev_position` and for the next frame the prev_position will be same as the `self.position`
+
+
+
+## Accuracy of the motion
+
+in PBD each snapshot fixes some fraction of the error, a number you pick. if you take more snapshots, or solve more times per snapshot, the total fix over one second is bigger, so the same constraint feels stiffer. your material didn't change, but your step count did, and that's the bug. 
+
+
+### to check the substeps accuracy
+
+```python
+def fall(substeps: int, dt: float = 1.0, gravity: float = -10.0):
+    v = 0.0
+    dt = dt/substeps
+    s = 10.0
+
+    for r in range(substeps):
+        v += gravity * dt
+        s += v * dt
+
+    return s 
+
+
+for n in range(1,2,10,100):
+    print(n, fall(n))
+    
+```
+<img width="929" height="236" alt="Screenshot 2026-12-08 at 5 05 49 PM" src="https://github.com/user-attachments/assets/8c1f6098-6f16-4045-bb97-51bd1b3605e8" />
+
+> The exact answer is 5.0, and each run gets closer as the substeps go up
+
