@@ -148,3 +148,15 @@ for n in range(1,2,10,100):
 
 > The exact answer is 5.0, and each run gets closer as the substeps go up
 
+
+### stiffness in PBD
+Distance we want like 1 unit apart is hardcode rule, but for stiffness there is a knob k that PBD adds when you want a soft rule. 
+
+take your bead, 0.2 outside of the circle (now the bead is 0.2 (error {vector.length() - radius}))
+
+RIGID PBD: move the bead back by the full 0.2, it's exactly on the wire.
+
+SOFT PBD: add a knob k between 0 to 1. and move the bead back by (k * 0.2) with k = 0.5 it moves by 0.1. The bead stays 0.1 outside, so the wire feels stretchy. 
+
+`k` is the fraction.
+same `k` will give a different stiffness whenever your step count changes. 
