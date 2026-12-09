@@ -2,10 +2,12 @@
 C = distance from centre - radius (from the bead on the wire example)
 
 ### THE PROBLEM
-PBD only let's you fix only a fraction of C each time to make it a rule that stay x distance apart. but then the stiffness depends on how many fixes you do in one second, which depends on your substeps and iterations. (more substeps the more stiff the constraint will be)
+PBD only let's you fix only a fraction of C each time to make it a rule soft. but then the stiffness depends on how many fixes you do in one second, which depends on your substeps and iterations. (more substeps the more stiff the constraint will be)
 
 ### what XPBD solves
-instead of `f` as a fraction and stiffness in the PBD. XPBD describes a constraint as a spring and give it one physical number `⍺` (compliance).
+instead of `f` as made-up fraction that only acts like stiffness in PBD. XPBD describes a constraint as a spring and give it one physical number `⍺` (compliance).
+
+ > compliance is the inverse of the stiffness `K_s`
 
 `⍺`: inverse of stiffness. `⍺` = 0 is rigid, and bigger is softer.
 spring stiffness `k_s` : force per unit of stretch: force = `k_s` * stretch(dx) {dx: change in distance}
@@ -27,6 +29,8 @@ in spring force:
 > stretch(C) = - ⍺ * Force
 
 `C = -⍺ * force` {C: Stretch}
+
+`C = distance - rest_length = 1.2 - 1.0 = 0.2`
 
 ### stretch 
 if ⍺ is high, is the force is low? `C = -⍺ * force` `force = -C/⍺`
@@ -56,17 +60,17 @@ substeps = 100
 h = dt/sudsteps
 
 acceleration = w * f (w  = 1/mass)
-V_new += a * h {semi implicit euler}
-P_new += V_new * h {semi implicit euler}
+V_new = V_old a * h {semi implicit euler}
+P_new = P_old + V_new * h {semi implicit euler}
 
 
 
-> in one substep the force move the particle by P_new = w * f * h²
+> in one substep the force move the particle by dP = w * f * h²
 
-XPBD wants every position update to look the same: move each particle with `w * (something) * direction` something: f * h² = λ
+XPBD wants every position update to look the same: move each particle with `w * (something) * direction` something: `f * h² = λ`
 
-λ = f * h²
-P_new = w * λ (f moves the particle on each substep)
+`λ = f * h²`
+`dP = w * λ * direction` (f moves the particle on each substep)
 
 > λ = f * h², f = λ/h²
 
