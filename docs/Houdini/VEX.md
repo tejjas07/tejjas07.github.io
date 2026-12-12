@@ -1,5 +1,13 @@
 ## Functions (name followed by bracket not space)
-example: chf(), chi(), addpoint() 
+example: chf(), chi(), addpoint(), point()
+
+### point()
+reads an attribute from any point you choose, not just the one the wrangle is currently working on. 
+
+#### syntex
+`point(geometry, "attribute_name", point_number)
+
+
 
 ### addpoint() 
 `addpoint(0,pos)` 
