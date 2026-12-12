@@ -1,3 +1,14 @@
+## dot product
+
+dot product gives you a number, relative to the vectors. it tells us how much the vector is in the direction of the other vector.
+
+for two vectors of length 1, it equals to the cosine of angle between them. <img width="69" height="379" alt="Screenshot 2026-12-12 at 3 48 51 PM" src="https://github.com/user-attachments/assets/7be66c5a-34f8-476b-a46b-e8771a9b08de" />
+
+dot(a,b) = (a.x * b.x + a.y * b.y + a.z * b.z)
+
+
+
+
 ## math (predict_position)
 Vnew = Vold + a * dt (based on v = u + at) #dt here is 1/frame (time per frame)
 Vnew = Vold + (f/m)* dt (f = ma, a = f/m)
