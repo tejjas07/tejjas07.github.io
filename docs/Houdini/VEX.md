@@ -1,3 +1,23 @@
+## RULES
+### RULE 01
+> if you want to replace a vector or an attribute don't say the type again:
+example:
+
+```vex
+#wrong code
+int nb[] = neighbour(0,@ptnum);
+vector a = @P - point(0,"P",nb[0]);
+vector a = normalize(a);
+```
+```vex
+#right code
+int nb[] = neighbour(0,@ptnum);
+vector a = @P - point(0,"P",nb[0]);
+a = normalize(a); #remove vector
+```
+
+
+
 ## Functions (name followed by bracket not space)
 example: chf(), chi(), addpoint(), point()
 
@@ -6,6 +26,14 @@ reads an attribute from any point you choose, not just the one the wrangle is cu
 
 #### syntex
 `point(geometry, "attribute_name", point_number)
+
+```vex
+# vex
+if len(nb)==2) {}
+
+
+
+```
 
 
 
