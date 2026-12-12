@@ -2,7 +2,8 @@
 
 dot product gives you a number, relative to the vectors. it tells us how much the vector is in the direction of the other vector.
 
-for two vectors of length 1, it equals to the cosine of angle between them. <img width="69" height="379" alt="Screenshot 2026-12-12 at 3 48 51 PM" src="https://github.com/user-attachments/assets/7be66c5a-34f8-476b-a46b-e8771a9b08de" />
+for two vectors of length 1, it equals to the cosine of angle between them. <img width="379" height="386" alt="Screenshot 2026-12-12 at 3 50 13 PM" src="https://github.com/user-attachments/assets/2026044b-087e-4ae6-b256-b2fa083d204e" />
+
 
 dot(a,b) = (a.x * b.x + a.y * b.y + a.z * b.z)
 
