@@ -2,6 +2,8 @@
 When no need to use the instance attribute or class attribute i.e. `self.x` or `self.y` or a value inside self (from the object),
 the method only checks the supplied value. It doesn't need anything from the object.
 
+it's just a method inside the class which don't need self, just like a function outside a class. 
+
 !!! tip
     if a method never used `self`, make it a `@staticmethod`.
 
