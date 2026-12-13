@@ -43,21 +43,28 @@ field(init = False)
 
 @dataclass
 class Particle: #1st way without: declaring it
-    position: Vec3 = field(default_factory = Vec3)
+    `position: Vec3 = field(default_factory = Vec3)`
+```python
+def __post_init__(self):
+    self.prev_position: Vec3 = self.position.copy()
+```    
 
-    def __post_init__(self):
-        self.prev_position: Vec3 = self.position.copy()
-    
-this will work but now prev_position is not the official field of the particle class.
-the self object will have two attributes position and prev_position but when you ask the official attributes in the Particle class prev_position not be included. 
+This will work but now prev_position is not the official field of the particle class.
+
+The self object will have two attributes position and prev_position but when you ask the official attributes in the Particle class prev_position not be included. 
 
 
-class Particle: #2nd way with field(init=False)
+
+```python
+#2nd way with field(init=False)
+class Particle: 
     position: Vec3 = field(default_factory = Vec3)
     prev_position: Vec3 = field(init = False)
-
-    def __post_init__(self):
-        self.prev_position: Vec3 = self.position.copy()
+```
+```python
+def __post_init__(self):
+    self.prev_position: Vec3 = self.position.copy()
+```
 
 now the self obejct has 2 official attribute of particle class, position and prev_position. 
 
