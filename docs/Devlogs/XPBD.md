@@ -138,3 +138,54 @@ p1 moves by w1 * λ
 p2 moves by w2 * λ
 
 the force is not biased on the particles because it's a spring so both will have the same force pulling them. 
+
+
+
+## the main equation
+
+the error after the pull has to match what the spring says it should be `-α̃ * λ` (the soft constraint) so the two must equal. 
+`λ_old` = the total pull before this solve
+`λ_new` = the total pull after this solve
+`dλ(dlam)` = the change = λ_new - λ_old 
+
+> `C + W_sum.λ_new = -α̃ * λ_new`
+
+
+
+
+## the steps
+
+particles: p1, p2, w1 = w2 = 1, α̃ = 1
+
+STEP 01: the particle moves under gravity, as if there were no constraint. Predict step. Now `p1 = 0` and `p2 = 1.2` 
+
+STEP 02: measure the error C = 1.2 - 1.0 = 0.2 (error)
+
+STEP 03: ask "how much the total pull does the spring give" 
+> the pull of size λ moves the two particle together by `w_sum * λ`
+> p1 = w1 * λ
+> p2 = w1 * λ
+
+a soft spring doesn't remove all the error, what remains must be equal to `-α̃ * λ`
+
+`0.2 + 2.λ_new = -1.λ_new` (`λ_new` is the new pull after the movement, and `dλ` is the change in pull per solve)
+`0.2 = -3.λ_new`
+`λ_new = -0.0667`
+
+STEP 04: dλ
+
+λ_old = 0 at the start of the substep, so `dλ = λ_new - λ_old = -0.0667 - 0 = -0.0667`
+
+STEP 05: move the particle by `w * dλ`  p2 moves by `1 * (-0.0667)` and p1 the other way, 
+the new distance is 1.0667 and the C is 0.0667
+
+> check C = -α̃ *  λ = 0.0667 = -1 * (- 0.0667)
+
+
+STEP 06: save λ = -0.0667 in the second solve, in the same substep, the same question is asked again: "what should be the total pull be now?" if nothing changed the answer is again -0.0667, so dλ = -0.0667 - (-0.0667) = 0
+
+the formula = dλ = (-C -α̃ * λ_old) / (w_sum + α̃) on the first solve (λ_old = 0),it gives -0.0667 (same as step 04)
+
+
+
+
