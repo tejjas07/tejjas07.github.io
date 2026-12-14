@@ -81,7 +81,26 @@ step 03:
 C = -⍺ * force (force = λ/h²)
 C = -⍺ * λ/h²
 
+`C = -α̃ * λ`
 
+
+## dλ (change in lamda)
+the strength of the spring's pull. The force the spring needs to pull the particle back, multiplied by `h²` so it can be turned into a distance by w. 
+
+
+> `f * h² = λ`
+
+### what it does? 
+It tells particle to how far to move.
+
+p2 moves by w2.dlam (here dlam is the change in lam, with one solve there is only one value, and the change is measured from 0.) λ starts at 0 at every substep.
+
+λ before the solve = 0 
+λ after the solve = -0.0667
+dλ = -0.0667-0 = -0.667
+
+
+in second solve in the same substep, the `dλ` is how much the total moves again. (if there is an existing pull now you are saying that for this solve how much do you need more that's `dλ`)
 
 
 
@@ -112,3 +131,10 @@ for r in range(60): #60 frames together they make one second
 for _ in range(substeps):  #100 subsetps inside each frame
 the_wire(radius,center,bead = p1) #this is one solve
 
+
+## Why inverse mass is not biased in XPBD
+if we have two particles: 
+p1 moves by w1 * λ
+p2 moves by w2 * λ
+
+the force is not biased on the particles because it's a spring so both will have the same force pulling them. 
