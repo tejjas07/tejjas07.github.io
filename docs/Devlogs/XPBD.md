@@ -74,6 +74,10 @@ XPBD wants every position update to look the same: move each particle with `w * 
 
 > λ = f * h², f = λ/h²
 
+> lam is the pull this constraint has already applied during this substep. you can't get it from the distance, it's value is 0.0 at the beginning of every substep, and each solve adds it's dλ the change per solve.
+> if `λ` is 0.00 that means "first solve of this substep, nothing applied yet."  
+
+
 dλ (if λ changes)
 
 
@@ -143,6 +147,8 @@ the force is not biased on the particles because it's a spring so both will have
 
 ## the main equation
 
+`-α̃ * λ` this is the error the spring allows to stay, given the pull so far.
+
 the error after the pull has to match what the spring says it should be `-α̃ * λ` (the soft constraint) so the two must equal. 
 `λ_old` = the total pull before this solve
 `λ_new` = the total pull after this solve
@@ -187,5 +193,10 @@ STEP 06: save λ = -0.0667 in the second solve, in the same substep, the same qu
 the formula = dλ = (-C -α̃ * λ_old) / (w_sum + α̃) on the first solve (λ_old = 0),it gives -0.0667 (same as step 04)
 
 
+## COMPLIANCE `⍺`
+compliance is chosen by us, how stretchy the spring is, it describes the material. 
 
 
+
+
+## CODE
