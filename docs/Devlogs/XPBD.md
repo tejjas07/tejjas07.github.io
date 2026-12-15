@@ -212,6 +212,20 @@ compliance is chosen by us, how stretchy the spring is, it describes the materia
 > why not give `α̃ value` directly in the code?
 > because `α̃` depends on the substeps `α̃ = α/h²` so if we increase the substeps the value will change.
 
+
+
+
+## how to calculate the lam_new without the formula
+the error left after the move by `λ` must be equal to the error we want
+
+> we want `c = -α̃ * λ_new`
+> what we will have after the move `c = c + w_sum * (dλ = λ_new - λ_old)` # that means now we need to push or pull these points to move the position that can give us our desired error `c = -α̃ * λ_new`
+> c + w_sum * (λ_new - λ_old) =  -α̃ * λ_new
+>  λ_new = (w_sum * λ - c) / (w_sum + alpha_tiled)
+> dλ = λ_new - λ
+
+
+
  
 ## FINAL WORDING
 
@@ -219,10 +233,13 @@ compliance is chosen by us, how stretchy the spring is, it describes the materia
 
 
 ### `C = -α̃ * λ`
-C is the error we want to be left, not the error we have. 
+C is the error we want to be left, not the error we have. the allowed leftover is leftover = `-α̃ * λ_new`
 
 Right after predict we have `C` = 0.2. After the solve, the error should be reduced to the allowed `leftover = -α̃ * λ_new` 
 the RULE: the final error = the error allowed
+
+
+
 
 
 ###
