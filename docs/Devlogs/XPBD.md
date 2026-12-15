@@ -196,6 +196,11 @@ the formula = dλ = (-C -α̃ * λ_old) / (w_sum + α̃) on the first solve (λ_
 ## COMPLIANCE `⍺`
 compliance is chosen by us, how stretchy the spring is, it describes the material. 
 
+> why not give `α̃ value` directly in the code?
+> because `α̃` depends on the substeps `α̃ = α/h²` so if we increase the substeps the value will change.
+
+ 
+
 
 
 
