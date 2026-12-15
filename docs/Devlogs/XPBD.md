@@ -230,7 +230,16 @@ the error left after the move by `λ` must be equal to the error we want
 ## FINAL WORDING
 
 ### update velocity comes after the solve
+We are using the other method for this solve, and the method involve finding the `λ_new` and then find the `dλ` and the update the velocity with the `dλ`
 
+> we know that the error after the solve by `dλ` must be equal to the desired error that we want for the softness
+STEP 01:
+that means the move by both the particle will be `C + w_sum * dλ`
+
+STEP 02: 
+this will be equal to the desired error: 
+`C + w_sum * dλ = -α̃ * λ_new `
+`C + w_sum * (λ_new - λ_old) = -α̃ * λ_new `
 
 ### `C = -α̃ * λ`
 C is the error we want to be left, not the error we have. the allowed leftover is leftover = `-α̃ * λ_new`
@@ -247,12 +256,41 @@ the RULE: the final error = the error allowed
 
 ## CODE
 
-### to get the `λ_new` value without the formula
+### to get the `λ_new` value without the formula (the whole code without the -c formula, it's with lam_new)
 
 ```python
+from ncca.ngl import Vec3
+from xpbd_solver.particle import Particle
 
+def solve_distance_xpbd(p1,p2,rest_length,sub_dt,compliance,lam):
 
+    h = sub_dt
 
+    w_sum = float(p1.inv_mass + p2.inv_mass)
+    if w_sum <= 1e-8:
+        return lam
 
+    vector = p2.position - p1.position
+    distance = float(vector.length())
+    if distance <= 1e-8:
+        return lam
+    direction = vector.normalized()
 
+    #error
+    c = distance-rest_length
+
+    #alpha tiled
+    alpha_tiled = compliance/(h * h)
+
+    #to find lam_new (we will compare both error after solve and error we want)
+    lam_new = (w_sum * lam - c )/(w_sum + alpha_tiled)
+
+    #dlam
+    dlam = lam_new - lam
+
+    #move position if c is positive dlam is -ve
+    p2.position += direction * p2.inv_mass * dlam
+    p1.position -= direction * p1.inv_mass * dlam
+
+    return lam_new
 ```
