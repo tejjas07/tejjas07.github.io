@@ -170,15 +170,24 @@ STEP 02: measure the error C = 1.2 - 1.0 = 0.2 (error)
 STEP 03: ask "how much the total pull does the spring give" 
 > the pull of size λ moves the two particle together by `w_sum * λ`
 > p1 = w1 * λ
-> p2 = w1 * λ
+> p2 = w2 * λ
+
+because after the move there is some force left we call it `λ_new` because it's not equal to the `λ`
+
 
 a soft spring doesn't remove all the error, what remains must be equal to `-α̃ * λ`
 
-`0.2 + 2.λ_new = -1.λ_new` (`λ_new` is the new pull after the movement, and `dλ` is the change in pull per solve)
+> it's some distance error that is left, the spring allows a leftover error, and it's size is set by the pull: leftover = `-α̃ * λ_new`
+
+force moves the particles by `w * F * h² = C` and `λ = F * h²` and the FORCE is negative so `λ` is negative (this is the first move)
+
+> the error left after the first move is `C + w_sum * λ` (here we are adding the w_sum * λ because λ is negative so the value will be decreased from C)
+
+`0.2 + 2 * λ_new = -1.λ_new` (`λ_new` is the new pull after the movement, and `dλ` is the change in pull per solve)
 `0.2 = -3.λ_new`
 `λ_new = -0.0667`
 
-STEP 04: dλ
+STEP 04: dλ (how it works?)
 
 λ_old = 0 at the start of the substep, so `dλ = λ_new - λ_old = -0.0667 - 0 = -0.0667`
 
@@ -186,6 +195,10 @@ STEP 05: move the particle by `w * dλ`  p2 moves by `1 * (-0.0667)` and p1 the 
 the new distance is 1.0667 and the C is 0.0667
 
 > check C = -α̃ *  λ = 0.0667 = -1 * (- 0.0667)
+
+
+we want a new total pull `λ_new` such that the error left equals what the spring allows. but we don't calculate `λ_new` it's comes from the formula 
+> the function returns `λ_new = λ_old + dλ`
 
 
 STEP 06: save λ = -0.0667 in the second solve, in the same substep, the same question is asked again: "what should be the total pull be now?" if nothing changed the answer is again -0.0667, so dλ = -0.0667 - (-0.0667) = 0
@@ -200,8 +213,29 @@ compliance is chosen by us, how stretchy the spring is, it describes the materia
 > because `α̃` depends on the substeps `α̃ = α/h²` so if we increase the substeps the value will change.
 
  
+## FINAL WORDING
+
+### update velocity comes after the solve
 
 
+### `C = -α̃ * λ`
+C is the error we want to be left, not the error we have. 
+
+Right after predict we have `C` = 0.2. After the solve, the error should be reduced to the allowed `leftover = -α̃ * λ_new` 
+the RULE: the final error = the error allowed
+
+
+###
 
 
 ## CODE
+
+### to get the `λ_new` value without the formula
+
+```python
+
+
+
+
+
+```
