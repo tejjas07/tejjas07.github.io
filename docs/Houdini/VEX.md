@@ -6,7 +6,8 @@ example:
 ```vex
 #wrong code
 int nb[] = neighbour(0,@ptnum);
-vector a = @P - point(0,"P",nb[0]);
+vector a =
+ @P - point(0,"P",nb[0]);
 vector a = normalize(a);
 ```
 ```vex
@@ -195,7 +196,31 @@ for (int i = 0; i==@custom; i ++)
 addpoint(0,set(0,i*yMultip,0));
 }
 ```
-> here it will work only if i == f@custom and you can give custom like anything. 
+> here it will work only if i == f@custom and you can give custom like anything.
+
+
+
+
+
+## Read attributes from other nodes or levels
+
+### VEX read point attributes
+```vex
+# vex
+# int value = point(input or node, "attribute name", point number)
+
+int value = point(0, "class", @ptnum);
+int value02 = point(../../path, "name", @ptnum);
+
+```
+
+if you say 
+
+```vex
+# vex
+float value = point(0,"name", 1);
+```
+> this will only read the value from the `ptnum = 1` for every point but if you say `@ptnum` that means for the point number it's own value. 
 
 
 
