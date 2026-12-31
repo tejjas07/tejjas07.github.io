@@ -24,4 +24,4 @@ Now let's write the language with nodes
    > Extras: Displacement, Opacity or Alpha
 
 
-`Diffuse:` the basic color of the surface without shine or reflection. > `in MTLXimage` the `signature` will be color, the color space should be sRGB for a JPG or PNG. 
+`Diffuse:` the basic color of the surface without shine or reflection. > `in MTLXimage` the `signature` will be color, the color space should be sRGB for a JPG or PNG.. 
